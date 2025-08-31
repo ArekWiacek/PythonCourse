@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>R1_Wprowadzenie_do_Pythona.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="r1-%E2%80%93-wprowadzenie-do-j%C4%99zyka-python">R1 – Wprowadzenie do języka Python</h1>
+<p>Autorzy: <strong>Jan Pavulon</strong> &amp; <strong>Arkadiusz Papież</strong> — styl luźny, treść akademicka.<br>
+Ten plik jest w <strong>Markdownie</strong> (łatwy do czytania/drukowania/konwersji do PDF).</p>
+<hr>
+<h2 id="spis-tre%C5%9Bci">Spis treści</h2>
+<ul>
+<li><a href="#1-geneza-i-ewolucja-pythona">1. Geneza i ewolucja Pythona</a></li>
+<li><a href="#2-charakterystyka-j%C4%99zyka">2. Charakterystyka języka</a></li>
+<li><a href="#3-dlaczego-python-jest-tak-popularny">3. Dlaczego Python jest tak popularny?</a></li>
+<li><a href="#4-performance-wydajno%C5%9B%C4%87--mechanika-pu%C5%82apki-i-obej%C5%9Bcia">4. Performance (wydajność – mechanika, pułapki i obejścia)</a>
+<ul>
+<li><a href="#41-pipeline-wykonania-kodu">4.1 Pipeline wykonania kodu</a></li>
+<li><a href="#42-global-interpreter-lock-gil">4.2 Global Interpreter Lock (GIL)</a></li>
+<li><a href="#43-modele-wsp%C3%B3%C5%82bie%C5%BCno%C5%9Bci">4.3 Modele współbieżności</a></li>
+<li><a href="#44-optymalizacja-krytycznych-%C5%9Bcie%C5%BCek">4.4 Optymalizacja krytycznych ścieżek</a></li>
+<li><a href="#45-por%C3%B3wnanie-do-c--jvm">4.5 Porównanie do C# / JVM</a></li>
+</ul>
+</li>
+<li><a href="#5-zastosowania-pythona">5. Zastosowania Pythona</a></li>
+<li><a href="#6-ekosystem-narz%C4%99dzi--komendy-z-rozbiciem">6. Ekosystem narzędzi + komendy (z rozbiciem)</a></li>
+<li><a href="#7-praca-w-vs-code-projekt-debug-testy">7. Praca w VS Code (projekt, debug, testy)</a></li>
+<li><a href="#8-pytania-rekrutacyjne-r1--z-odpowiedziami">8. Pytania rekrutacyjne (R1) — z odpowiedziami</a></li>
+</ul>
+<hr>
+<h2 id="1-geneza-i-ewolucja-pythona">1. Geneza i ewolucja Pythona</h2>
+<p>Python powstał w <strong>1991</strong> roku; autorem jest <strong>Guido van Rossum</strong>. Założenia: <strong>czytelność</strong>, <strong>prostota</strong>, <strong>produktywność</strong>. Język miał przypominać pseudokod, ale być wystarczająco mocny do realnych systemów.</p>
+<p><strong>Kamienie milowe:</strong></p>
+<ul>
+<li><strong>Python 2 (2000)</strong> — szeroka adopcja, ale niespójności (np. <code>print</code> jako statement, różne typy stringów).</li>
+<li><strong>Python 3 (2008)</strong> — czyszczenie designu, <strong>Unicode</strong> domyślnie, poprawione API. Od <strong>2020</strong> Python 2 nie jest wspierany.</li>
+<li><strong>The Zen of Python</strong> (<code>import this</code>): prostota, jawność, preferencja jednej oczywistej drogi.</li>
+</ul>
+<hr>
+<h2 id="2-charakterystyka-j%C4%99zyka">2. Charakterystyka języka</h2>
+<ul>
+<li><strong>Interpretowany + bytecode</strong>: plik <code>.py</code> kompiluje się do <strong>bytecode</strong> (<code>.pyc</code> w <code>__pycache__</code>), a ten wykonuje <strong>PVM</strong> (Python Virtual Machine) w implementacji <strong>CPython</strong>.</li>
+<li><strong>Dynamiczne typowanie</strong>: typy sprawdzane są <strong>w runtime</strong>, nazwy to tylko <strong>referencje</strong> do obiektów.</li>
+<li><strong>Duck typing</strong>: liczy się <strong>zachowanie/interfejs</strong> obiektu (metody/atrybuty), nie nominalna klasa.</li>
+<li><strong>Pamięć</strong>: <strong>reference counting</strong> + <strong>generacyjny GC</strong> do sprzątania <strong>cykli referencji</strong>.</li>
+<li><strong>„Wszystko jest obiektem”</strong>: liczby, funkcje, moduły itd.</li>
+</ul>
+<hr>
+<h2 id="3-dlaczego-python-jest-tak-popularny">3. Dlaczego Python jest tak popularny?</h2>
+<ul>
+<li>Składnia czytelna jak pseudokod → szybki onboarding i development.</li>
+<li>Ogromny ekosystem: <strong>NumPy, pandas, scikit‑learn, PyTorch, TensorFlow, Django, FastAPI, pytest</strong>.</li>
+<li>Silna społeczność; łatwa integracja z C/C++/CUDA (heavy lifting poza interpreterem).</li>
+<li>Cross‑platform, tooling, dokumentacja.</li>
+</ul>
+<hr>
+<h2 id="4-performance-wydajno%C5%9B%C4%87-%E2%80%93-mechanika-pu%C5%82apki-i-obej%C5%9Bcia">4. Performance (wydajność – mechanika, pułapki i obejścia)</h2>
+<h3 id="41-pipeline-wykonania-kodu">4.1 Pipeline wykonania kodu</h3>
+<ul>
+<li><strong>Źródło <code>.py</code> → parser/kompilacja → bytecode <code>.pyc</code> → PVM</strong>.</li>
+<li>CPython <strong>nie ma JIT</strong> (w przeciwieństwie do CLR/JVM), więc nie optymalizuje „w locie”.</li>
+</ul>
+<h3 id="42-global-interpreter-lock-gil">4.2 Global Interpreter Lock (GIL)</h3>
+<ul>
+<li><strong>GIL</strong> to mutex chroniący struktury interpretera: <strong>jeden wątek</strong> wykonuje bytecode naraz.</li>
+<li>Wątki są świetne do <strong>I/O-bound</strong> (sieć, dysk) — GIL bywa wtedy zwalniany.</li>
+<li>Do <strong>CPU-bound</strong> używaj: <strong>multiprocessing</strong>, C/Cython/Numba, czasem <strong>PyPy</strong> (JIT).</li>
+</ul>
+<h3 id="43-modele-wsp%C3%B3%C5%82bie%C5%BCno%C5%9Bci">4.3 Modele współbieżności</h3>
+<ul>
+<li><strong>threading</strong> — dobry do I/O, nie przyspiesza CPU-bound (GIL).</li>
+<li><strong>multiprocessing</strong> — wiele procesów, każdy z własnym GIL → realne skalowanie na rdzeniach.</li>
+<li><strong>asyncio</strong> — event loop, <code>async/await</code> → obsługa <strong>wielu połączeń I/O</strong>.</li>
+</ul>
+<h3 id="44-optymalizacja-krytycznych-%C5%9Bcie%C5%BCek">4.4 Optymalizacja krytycznych ścieżek</h3>
+<ol>
+<li><strong>Profiluj</strong> (np. <code>cProfile</code>, <code>py-spy</code>) → optymalizuj <strong>hot path</strong>.</li>
+<li>Zastępuj pętle Pythonowe <strong>wektoryzacją</strong> (NumPy/pandas).</li>
+<li><strong>Cython/Numba</strong> albo rozszerzenia w <strong>C/C++</strong>; alternatywnie <strong>PyPy</strong>.</li>
+</ol>
+<h3 id="45-por%C3%B3wnanie-do-c--jvm">4.5 Porównanie do C# / JVM</h3>
+<ul>
+<li>CLR/JVM: JIT, inlining, escape analysis → szybsze CPU-bound.</li>
+<li>Python: wygrywa <strong>czasem wytwarzania</strong> i <strong>produktywnością</strong>, przegrywa w <strong>surowej prędkości</strong>.</li>
+</ul>
+<hr>
+<h2 id="5-zastosowania-pythona">5. Zastosowania Pythona</h2>
+<ul>
+<li><strong>AI/ML/Data</strong> (NumPy, pandas, scikit-learn, PyTorch, TensorFlow).</li>
+<li><strong>Web</strong> (Django, FastAPI), <strong>automatyzacja/DevOps</strong> (Ansible, Fabric), <strong>testy</strong> (pytest).</li>
+<li><strong>IoT/Raspberry Pi</strong>, <strong>glue language</strong> (spajanie komponentów w innych językach).</li>
+</ul>
+<hr>
+<h2 id="6-ekosystem-narz%C4%99dzi--komendy-z-rozbiciem">6. Ekosystem narzędzi + komendy (z rozbiciem)</h2>
+<p><strong>pip / venv / conda / poetry</strong> – najważniejsze narzędzia do zależności i środowisk.</p>
+<h3 id="komendy-linuxwsl">Komendy (Linux/WSL)</h3>
+<pre class="hljs"><code><div>python3 --version
+</div></code></pre>
+<p><strong>Rozbicie:</strong></p>
+<ul>
+<li><code>python3</code> — interpreter Python 3,</li>
+<li><code>--version</code> — pokaż wersję i zakończ.</li>
+</ul>
+<pre class="hljs"><code><div>python3 -m venv .venv
+</div></code></pre>
+<p><strong>Rozbicie:</strong></p>
+<ul>
+<li><code>python3</code> — interpreter,</li>
+<li><code>-m</code> — uruchom moduł,</li>
+<li><code>venv</code> — moduł tworzący środowisko,</li>
+<li><code>.venv</code> — nazwa katalogu środowiska (ukryty folder).</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-built_in">source</span> .venv/bin/activate
+</div></code></pre>
+<p><strong>Rozbicie:</strong></p>
+<ul>
+<li><code>source</code> — wykonaj skrypt w bieżącej powłoce,</li>
+<li><code>.venv/bin/activate</code> — aktywacja venv (zmienia <code>PATH</code>, prompt).</li>
+</ul>
+<pre class="hljs"><code><div>python3 -m pip install --upgrade pip
+</div></code></pre>
+<p><strong>Rozbicie:</strong></p>
+<ul>
+<li><code>python3</code> — interpreter z aktywnego venv,</li>
+<li><code>-m pip</code> — uruchom instalator,</li>
+<li><code>install --upgrade pip</code> — zaktualizuj <code>pip</code> do najnowszej wersji.</li>
+</ul>
+<hr>
+<h2 id="7-praca-w-vs-code-projekt-debug-testy">7. Praca w VS Code (projekt, debug, testy)</h2>
+<p><strong>Minimalna struktura projektu:</strong></p>
+<pre class="hljs"><code><div>projekt/
+├─ .venv/
+├─ src/
+│  ├─ __init__.py
+│  └─ main.py
+├─ tests/
+│  └─ test_main.py
+└─ (opcjonalnie) pyproject.toml / requirements.txt
+</div></code></pre>
+<p><strong>Debug – szybki start:</strong></p>
+<ol>
+<li>Zainstaluj rozszerzenie „Python” (Microsoft) <em>w WSL</em>.</li>
+<li>Wybierz interpreter: <code>./.venv/bin/python</code> (status bar / „Python: Select Interpreter”).</li>
+<li>Otwórz <code>src/main.py</code>, ustaw breakpoint (F9).</li>
+<li><strong>F5 → Python: Current File</strong>.</li>
+</ol>
+<p><strong>Opcjonalny <code>launch.json</code> (uruchamianie jako moduł):</strong></p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"version"</span>: <span class="hljs-string">"0.2.0"</span>,
+  <span class="hljs-attr">"configurations"</span>: [
+    {
+      <span class="hljs-attr">"name"</span>: <span class="hljs-string">"Run module src.main (WSL)"</span>,
+      <span class="hljs-attr">"type"</span>: <span class="hljs-string">"python"</span>,
+      <span class="hljs-attr">"request"</span>: <span class="hljs-string">"launch"</span>,
+      <span class="hljs-attr">"module"</span>: <span class="hljs-string">"src.main"</span>,
+      <span class="hljs-attr">"justMyCode"</span>: <span class="hljs-literal">true</span>
+    }
+  ]
+}
+</div></code></pre>
+<hr>
+<h2 id="8-pytania-rekrutacyjne-r1--z-odpowiedziami">8. Pytania rekrutacyjne (R1) — z odpowiedziami</h2>
+<p><strong>Czy Python jest interpretowany czy kompilowany?</strong><br>
+CPython kompiluje <code>.py</code> do <strong>bytecode</strong> (<code>.pyc</code>) i <strong>interpretuje</strong> go w PVM. Formalnie: język interpretowany <strong>z krokiem kompilacji</strong> do bytecode. Brak JIT → mniej optymalizacji w locie niż CLR/JVM.</p>
+<p><strong>Różnice między Python 2 a 3?</strong><br>
+<code>print</code> to <strong>funkcja</strong>; <code>str</code> to <strong>Unicode</strong>; <code>/</code> zwraca <strong>float</strong>; <code>range</code> jest leniwy; Python 2 ma <strong>EOL (2020)</strong>. Nowe biblioteki wspierają wyłącznie 3.x.</p>
+<p><strong>Na czym polega GIL i kiedy nie przeszkadza?</strong><br>
+GIL pozwala wykonywać bytecode tylko jednemu wątkowi naraz. Nie boli przy <strong>I/O-bound</strong> (wątki zwalniają GIL podczas oczekiwania) i gdy ciężkie obliczenia robi <strong>C/CUDA</strong> (NumPy/PyTorch). Boli w czysto pythonowych pętlach <strong>CPU-bound</strong>.</p>
+<p><strong>Jak skalować CPU-bound w Pythonie?</strong><br>
+<strong>Multiprocessing</strong> (wiele procesów, każdy ze swoim GIL), <strong>C/Cython/Numba</strong> na hot path, czasem <strong>PyPy</strong> (JIT). Dla wsadów: <strong>celery/dask/ray</strong>.</p>
+<p><strong>Dynamic typing vs duck typing?</strong><br>
+Dynamiczne typowanie = typy sprawdzane w <strong>runtime</strong>; nazwy to referencje. Duck typing = liczy się <strong>interfejs</strong> obiektu, nie klasa. W dużych bazach kodu używaj <strong>typing + mypy</strong> dla kontraktów.</p>
+<p><strong>Jak Python zarządza pamięcią?</strong><br>
+<strong>Reference counting</strong> (zwolnienie kiedy licznik spada do zera) + <strong>generacyjny GC</strong> do cykli. Uwaga na cykle i obiekty z <code>__del__</code>.</p>
+<p><strong>Kiedy asyncio zamiast wątków?</strong><br>
+Gdy masz <strong>dużo I/O</strong> (HTTP, sockety). Event loop z <code>await</code> ogarnia tysiące połączeń. Do CPU-bound <strong>nie</strong> przyspieszy.</p>
+<p><strong>Dlaczego Python dominuje w AI/ML?</strong><br>
+Bogaty ekosystem + integracja z <strong>C/CUDA</strong> (obliczenia poza interpreterem). Python jest warstwą sterującą.</p>
+<hr>
+<blockquote>
+<p><strong>Zadanie R1 (krótkie):</strong> Stwórz projekt jak powyżej, dołóż funkcję <code>version_info()</code> w <code>src/main.py</code>, która zwróci <code>sys.version_info</code> oraz <code>platform.platform()</code>. Wypisz to w <code>main()</code>. Uruchom z F5 i z terminala.</p>
+</blockquote>
+
+</body>
+</html>
